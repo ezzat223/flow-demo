@@ -1,0 +1,60 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: demo-model-inference-api
+  title: "Demo: Model Inference API"
+  description: >
+    Demo API entity for the fraud-detection scoring endpoint. Provided by
+    demo-fraud-detection-service and consumed by
+    demo-model-inference-dashboard — demonstrates the "provided by" /
+    "consumed by" relationship view in the Backstage API catalog.
+  annotations:
+    github.com/project-slug: demo-org/demo-backstage-capabilities
+  tags:
+    - demo
+    - api
+    - fraud
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:demo-fraud-platform-team
+  system: demo-fraud-detection-system
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: Demo Model Inference API
+      version: "1.0.0"
+      description: >
+        Demo-only OpenAPI definition for the fraud-detection scoring
+        endpoint. Not a real, deployed API.
+    paths:
+      /score:
+        post:
+          summary: Score a transaction for fraud risk
+          requestBody:
+            required: true
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    transactionId:
+                      type: string
+                    amount:
+                      type: number
+                    currency:
+                      type: string
+          responses:
+            "200":
+              description: Fraud score for the transaction
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    properties:
+                      transactionId:
+                        type: string
+                      score:
+                        type: number
+                      flagged:
+                        type: boolean

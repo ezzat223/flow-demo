@@ -1,0 +1,38 @@
+# Single-step registration index.
+#
+# Register THIS file's raw GitHub URL in Backstage (via "Register Existing
+# Component" in the UI, or as one entry under catalog.locations in
+# app-config.yaml) and every entity + template below will be pulled in.
+#
+# See README.md for exact registration steps.
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: demo-backstage-capabilities-index
+  title: "Demo: Backstage Capabilities — Index"
+  description: >
+    Index location listing every catalog entity and Scaffolder template in
+    the demo-backstage-capabilities repo. This is the one URL to register.
+spec:
+  targets:
+    # --- Org structure ---
+    - ./catalog/org/demo-groups.yaml
+    - ./catalog/org/demo-users.yaml
+
+    # --- System ---
+    - ./catalog/systems/demo-fraud-detection-system.yaml
+
+    # --- Components ---
+    - ./catalog/components/demo-fraud-detection-service/catalog-info.yaml
+    - ./catalog/components/demo-model-inference-dashboard/catalog-info.yaml
+
+    # --- Resource ---
+    - ./catalog/resources/demo-fraud-detection-infra/catalog-info.yaml
+
+    # --- API ---
+    - ./catalog/apis/demo-model-inference-api/catalog-info.yaml
+
+    # --- Scaffolder templates ---
+    - ./templates/ai-only/template.yaml
+    - ./templates/software-only/template.yaml
+    - ./templates/ai-and-software/template.yaml

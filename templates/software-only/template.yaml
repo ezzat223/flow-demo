@@ -1,0 +1,89 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: demo-software-only-template
+  title: "Demo: Software-only Project"
+  description: >
+    Demo Scaffolder template mirroring our real "Software-only" generator
+    type. Scaffolds a stub software project with its own
+    catalog-info.yaml, ready to be registered in Backstage.
+  tags:
+    - demo
+    - software
+spec:
+  owner: group:demo-flow-pillar
+  type: software-only
+  parameters:
+    - title: Project details
+      required:
+        - projectName
+        - owner
+        - description
+      properties:
+        projectName:
+          title: Project name
+          type: string
+          description: >
+            Short, kebab-case name for the new software project (will be
+            prefixed with demo- automatically for this guild demo).
+          pattern: "^[a-z0-9-]+$"
+          ui:autofocus: true
+        description:
+          title: Description
+          type: string
+          description: What does this software project do?
+        owner:
+          title: Owner
+          type: string
+          description: Owning team for the new component
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+        componentType:
+          title: Component type
+          type: string
+          description: Is this a service, website, or library?
+          default: website
+          enum:
+            - service
+            - website
+            - library
+
+  steps:
+    - id: fetch-skeleton
+      name: Fetch Skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        targetPath: .
+        values:
+          projectName: "demo-${{ parameters.projectName }}"
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          componentType: ${{ parameters.componentType }}
+          projectType: software-only
+
+    - id: publish
+      name: Publish
+      action: publish:github
+      input:
+        allowedHosts: ["github.com"]
+        description: ${{ parameters.description }}
+        repoUrl: "github.com?repo=demo-${{ parameters.projectName }}&owner=demo-org"
+        defaultBranch: main
+
+    - id: register
+      name: Register
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}

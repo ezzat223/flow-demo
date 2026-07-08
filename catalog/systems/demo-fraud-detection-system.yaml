@@ -1,0 +1,20 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: demo-fraud-detection-system
+  title: "Demo: Fraud Detection System"
+  description: >
+    Demo system grouping the fraud-detection model-serving component, its
+    inference dashboard, the API between them, and the Terraform-managed
+    infrastructure resource — used to demonstrate catalog relationships
+    (part-of / provides / consumes) once imported into the shared Backstage
+    instance.
+  annotations:
+    github.com/project-slug: demo-org/demo-backstage-capabilities
+  tags:
+    - demo
+    - fraud
+    - flow-pillar
+spec:
+  owner: group:demo-flow-pillar
+  domain: demo-risk-and-fraud

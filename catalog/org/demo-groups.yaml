@@ -1,0 +1,62 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: demo-flow-pillar
+  title: "Demo: Flow Pillar"
+  description: >
+    Demo group representing the Flow pillar of the Software Guild — owner of
+    the "Reusable Components Library & Process" inner-source initiative.
+  annotations:
+    github.com/team-slug: demo-org/demo-flow-pillar
+  tags:
+    - demo
+    - guild
+    - flow-pillar
+spec:
+  type: team
+  profile:
+    displayName: "Demo: Flow Pillar"
+  children:
+    - demo-fraud-platform-team
+    - demo-ml-platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: demo-fraud-platform-team
+  title: "Demo: Fraud Platform Team"
+  description: >
+    Demo sub-team that owns the fraud detection service and its supporting
+    infrastructure.
+  annotations:
+    github.com/team-slug: demo-org/demo-fraud-platform-team
+  tags:
+    - demo
+    - fraud
+spec:
+  type: team
+  profile:
+    displayName: "Demo: Fraud Platform Team"
+  parent: demo-flow-pillar
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: demo-ml-platform-team
+  title: "Demo: ML Platform Team"
+  description: >
+    Demo sub-team that owns the model-inference dashboard and shared
+    AI-serving tooling.
+  annotations:
+    github.com/team-slug: demo-org/demo-ml-platform-team
+  tags:
+    - demo
+    - ai
+    - ml
+spec:
+  type: team
+  profile:
+    displayName: "Demo: ML Platform Team"
+  parent: demo-flow-pillar
+  children: []

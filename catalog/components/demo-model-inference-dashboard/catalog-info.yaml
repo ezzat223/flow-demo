@@ -1,0 +1,25 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: demo-model-inference-dashboard
+  title: "Demo: Model Inference Dashboard"
+  description: >
+    Demo software-only component. A web dashboard that visualizes scoring
+    results from the fraud-detection model by consuming
+    demo-model-inference-api. Illustrates what a "Software-only" project
+    from our template repo generator would look like once onboarded into
+    Backstage.
+  annotations:
+    github.com/project-slug: demo-org/demo-backstage-capabilities
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - demo
+    - website
+    - dashboard
+spec:
+  type: website
+  lifecycle: production
+  owner: group:demo-ml-platform-team
+  system: demo-fraud-detection-system
+  consumesApis:
+    - demo-model-inference-api

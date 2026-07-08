@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: demo-fraud-detection-infra
+  title: "Demo: Fraud Detection Infra (Terraform)"
+  description: >
+    Demo Resource representing the Terraform-managed infrastructure backing
+    the fraud-detection service (compute for model serving, model artifact
+    storage, and networking) — modeled on our real dedicated infrastructure
+    repo of shared Terraform modules.
+  annotations:
+    github.com/project-slug: demo-org/demo-backstage-capabilities
+  tags:
+    - demo
+    - terraform
+    - infrastructure
+spec:
+  type: terraform-stack
+  lifecycle: production
+  owner: group:demo-fraud-platform-team
+  system: demo-fraud-detection-system
+  dependencyOf:
+    - component:demo-fraud-detection-service

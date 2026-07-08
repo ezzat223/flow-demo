@@ -1,0 +1,38 @@
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: demo-jane-doe
+  title: "Demo: Jane Doe"
+  description: "Demo user — Flow Pillar lead (guild demo persona)."
+spec:
+  profile:
+    displayName: "Jane Doe (Demo)"
+    email: demo-jane-doe@example.com
+  memberOf:
+    - demo-flow-pillar
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: demo-john-smith
+  title: "Demo: John Smith"
+  description: "Demo user — Fraud Platform Team engineer (guild demo persona)."
+spec:
+  profile:
+    displayName: "John Smith (Demo)"
+    email: demo-john-smith@example.com
+  memberOf:
+    - demo-fraud-platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: demo-amy-lee
+  title: "Demo: Amy Lee"
+  description: "Demo user — ML Platform Team engineer (guild demo persona)."
+spec:
+  profile:
+    displayName: "Amy Lee (Demo)"
+    email: demo-amy-lee@example.com
+  memberOf:
+    - demo-ml-platform-team
