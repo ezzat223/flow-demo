@@ -16,7 +16,7 @@ metadata:
 spec:
   targets:
     # --- Org structure ---
-    # - ./catalog/org/demo-groups.yaml
+    - ./catalog/org/demo-groups.yaml
     - ./catalog/org/demo-users.yaml
 
     # --- System ---
